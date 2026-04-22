@@ -1,0 +1,14 @@
+{
+  "appTitle": "સોનું અને ચાંદી લોન મેનેજમેન્ટ",
+  "dashboard": "ડેશબોર્ડ",
+  "clients": "ગ્રાહકો",
+  "dailyRates": "દૈનિક દરો",
+  "addClient": "ગ્રાહક ઉમેરો",
+  "name": "નામ",
+  "contact": "સંપર્ક",
+  "address": "સરનામું",
+  "save": "સાચવો",
+  "longOutstanding": "લાંબા સમયથી બાકી",
+  "roiTracking": "ROI ટ્રેકિંગ",
+  "inventoryValuation": "ઈન્વેન્ટરી મૂલ્યાંકન"
+}

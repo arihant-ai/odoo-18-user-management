@@ -1,0 +1,14 @@
+{
+  "appTitle": "Gold & Silver Loan Management",
+  "dashboard": "Dashboard",
+  "clients": "Clients",
+  "dailyRates": "Daily Rates",
+  "addClient": "Add Client",
+  "name": "Name",
+  "contact": "Contact",
+  "address": "Address",
+  "save": "Save",
+  "longOutstanding": "Long Outstanding",
+  "roiTracking": "ROI Tracking",
+  "inventoryValuation": "Inventory Valuation"
+}

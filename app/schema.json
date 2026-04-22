@@ -1,0 +1,84 @@
+{
+  "collections": {
+    "users": {
+      "description": "Admin and staff profiles.",
+      "fields": {
+        "uid": "string (Document ID)",
+        "name": "string",
+        "role": "string ('admin', 'staff')",
+        "email": "string",
+        "createdAt": "timestamp"
+      }
+    },
+    "clients": {
+      "description": "Customer details, risk flags, individual limits. Offline caching helps fast lookups.",
+      "fields": {
+        "clientId": "string (Document ID)",
+        "name": "string",
+        "contact": "string",
+        "address": "string",
+        "kycDocUrls": "array of strings (Firebase Storage URLs)",
+        "badIncidents": {
+          "description": "Array of incidents for risk flags.",
+          "type": "array of objects",
+          "schema": {
+            "date": "timestamp",
+            "description": "string",
+            "type": "string ('late_payment', 'fake_ornament', etc.)"
+          }
+        },
+        "maxLoanLimit": "number",
+        "globalMaxLimitOverride": "number",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "daily_rates": {
+      "description": "Historical and current metal rates. A new document per day to easily fetch today's rate.",
+      "fields": {
+        "dateId": "string (Document ID - e.g., 'YYYY-MM-DD')",
+        "goldRatePer10g": "number",
+        "silverRatePer1kg": "number",
+        "updatedBy": "string (user ID)",
+        "updatedAt": "timestamp"
+      }
+    },
+    "loans": {
+      "description": "The core entry linking client, collateral, principal, and interest rate.",
+      "fields": {
+        "loanId": "string (Document ID)",
+        "clientId": "string (Reference to clients)",
+        "collateralType": "string ('gold', 'silver', 'mixed')",
+        "collateralItems": {
+          "type": "array of objects",
+          "schema": {
+            "description": "string",
+            "grossWeightGram": "number",
+            "netWeightGram": "number",
+            "purityKarat": "number"
+          }
+        },
+        "principalAmount": "number",
+        "customInterestRateMonthly": "number",
+        "disbursementDate": "timestamp",
+        "expectedTenureMonths": "number",
+        "status": "string ('active', 'closed', 'defaulted')",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "transactions": {
+      "description": "Ledger entries for interest and principal repayments.",
+      "fields": {
+        "transactionId": "string (Document ID)",
+        "loanId": "string (Reference to loans)",
+        "clientId": "string (Reference to clients)",
+        "type": "string ('interest_payment', 'principal_repayment', 'disbursement')",
+        "amount": "number",
+        "date": "timestamp",
+        "recordedBy": "string (user ID)",
+        "createdAt": "timestamp"
+      }
+    }
+  }
+}
